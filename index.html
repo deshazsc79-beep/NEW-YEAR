@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>هدية لغرام</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --sky: #0f2a36;
+        --deep: #081a24;
+        --peach: #ffb4a2;
+        --mint: #a8e6cf;
+        --paper: #f3fbf8;
+        --ink: #14323d;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: Tajawal, sans-serif;
+        background: linear-gradient(var(--deep), var(--sky));
+        color: var(--paper);
+        min-height: 100vh;
+        text-align: center;
+        overflow-x: hidden;
+      }
+      h1,
+      h2 {
+        font-family: "Aref Ruqaa", serif;
+      }
+      section {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+        padding: 28px 20px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      h1 {
+        font-size: 2.6rem;
+        color: var(--peach);
+      }
+      h2 {
+        font-size: 2rem;
+      }
+      button {
+        font:
+          700 1.15rem Tajawal,
+          sans-serif;
+        border: 0;
+        border-radius: 40px;
+        padding: 13px 34px;
+        background: var(--mint);
+        color: var(--ink);
+        cursor: pointer;
+      }
+      button.alt {
+        background: none;
+        color: var(--paper);
+        border: 2px dashed var(--peach);
+      }
+      /* القمر والعداد */
+      .moon {
+        width: 190px;
+        height: 190px;
+        border-radius: 50%;
+        box-shadow: -38px 22px 0 0 var(--peach);
+        margin: 0 0 10px 0;
+        transform: translate(24px, -10px);
+      }
+      #clock {
+        font:
+          700 3.4rem Tajawal,
+          sans-serif;
+        direction: ltr;
+        font-variant-numeric: tabular-nums;
+      }
+      /* علبة الهدية */
+      #box {
+        background: none;
+        padding: 0;
+        width: 190px;
+        height: 180px;
+        position: relative;
+      }
+      #box i {
+        position: absolute;
+        right: 10px;
+        left: 10px;
+        bottom: 0;
+        height: 125px;
+        background: var(--peach);
+        border-radius: 8px;
+      }
+      #box b {
+        position: absolute;
+        right: 0;
+        left: 0;
+        top: 30px;
+        height: 42px;
+        background: #ff9a85;
+        border-radius: 8px;
+        transition: transform 0.6s;
+      }
+      #box i:after,
+      #box b:after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        right: calc(50% - 13px);
+        width: 26px;
+        background: var(--mint);
+      }
+      #box.open b {
+        transform: translateY(-70px) rotate(-18deg);
+      }
+      .letter {
+        background: var(--paper);
+        color: var(--ink);
+        border-radius: 4px 60px 4px 4px;
+        padding: 34px 24px;
+        max-width: 380px;
+        font-size: 1.15rem;
+        line-height: 2;
+      }
+      /* كروت الذكريات (4 صور) */
+      #stack {
+        width: 270px;
+        height: 350px;
+        position: relative;
+        cursor: pointer;
+        background: none;
+        padding: 0;
+        border-radius: 0;
+      }
+      .card {
+        position: absolute;
+        inset: 0;
+        background: var(--paper);
+        color: var(--ink);
+        padding: 12px;
+        border-radius: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        border: 3px solid var(--sky);
+        transition:
+          transform 0.45s,
+          opacity 0.45s;
+      }
+      .pic {
+        flex: 1;
+        border-radius: 10px;
+        background: var(--mint) center/cover;
+        display: grid;
+        place-items: center;
+        font-size: 4rem;
+      }
+      /* قسم الفيديوهين */
+      .videos {
+        width: 100%;
+        max-width: 760px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 20px;
+      }
+      .v-card {
+        background: var(--paper);
+        color: var(--ink);
+        padding: 12px;
+        border-radius: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        border: 3px solid var(--sky);
+      }
+      .v-card video {
+        width: 100%;
+        max-height: 360px;
+        border-radius: 12px;
+        background: #081a24;
+      }
+      .star {
+        position: fixed;
+        width: 3px;
+        height: 3px;
+        border-radius: 50%;
+        background: var(--paper);
+        opacity: 0.5;
+        pointer-events: none;
+      }
+      .pop {
+        position: fixed;
+        top: -30px;
+        font-size: 22px;
+        animation: fall 3.5s linear forwards;
+        pointer-events: none;
+      }
+      @keyframes fall {
+        to {
+          transform: translateY(110vh) rotate(360deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation-duration: 0.01s !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section id="s1">
+      <div class="moon"></div>
+      <h1 id="title">استني يا غرام</h1>
+      <div id="clock">00:00:00</div>
+      <p>الهدية هتفتح أول ما 2027 تبدأ</p>
+    </section>
+
+    <section id="s2" hidden>
+      <h1>كل سنة وإنتي طيبة<br />يا غرام</h1>
+      <button id="box" aria-label="افتحي الهدية"><b></b><i></i></button>
+      <p>دوسي على العلبة</p>
+    </section>
+
+    <div id="rest" hidden>
+      <section id="s3">
+        <div class="letter">
+          <h2>يا غرام</h2>
+          <p id="msg"></p>
+          <p><strong id="from"></strong></p>
+        </div>
+        <p>انزلي تحت</p>
+      </section>
+      <section>
+        <h2>حكايتنا السنة دي</h2>
+        <button id="stack" aria-label="الصورة التالية"></button>
+        <p>دوسي على الصورة علشان تشوفي اللي بعدها</p>
+      </section>
+      <section id="videos-sec">
+        <h2>فيديوهين قبل ما نكمل</h2>
+        <div class="videos" id="videos-list"></div>
+      </section>
+      <section>
+        <h1 id="q">نبدأ 2027 مع بعض؟</h1>
+        <button id="yes">طبعًا</button>
+        <button id="no" class="alt">لأ</button>
+      </section>
+    </div>
+
+    <script>
+      // ====== عدّل النصوص والصور والفيديوهات من هنا ======
+      const FROM = "من: اكتب اسمك هنا";
+      const MESSAGE =
+        "أحلى حاجة في السنة اللي فاتت إنك كنتي فيها. شكرًا على كل ضحكة وكل مرة وقفتي جنبي. ونفسي السنة الجديدة تبقى أحلى علينا إحنا الاتنين.";
+
+      // 1) مكان 4 صور (حط صورك جنب الملف بنفس الأسماء أو اكتب رابط مباشر)
+      const PHOTOS = [
+        ["WhatsApp Image 2026-12-31 at 8.49.43 PM.jpeg", " اول مرا اتقابلنا "],
+        [
+          "WhatsApp Image 2026-12-31 at 8.49.50 PM.jpeg",
+          " احلي صوره لينا مع بعض ",
+        ],
+        [
+          "WhatsApp Image 2026-12-31 at 8.49.50 PM(1).jpeg",
+          " اول مرا نتكلم فيديو كول ",
+        ],
+        ["WhatsApp Image 2026-12-31 at 8.49.51 PM.jpeg", " بحبككككككككككك"],
+      ];
+
+      // 2) مكان فيديوهين (حط الفيديوهين جنب الملف بنفس الأسماء أو اكتب رابط مباشر)
+      const VIDEOS = [
+        ["WhatsApp Video 2026-12-31 at 8.57.06 PM.mp4", "الفيديو الأول"],
+        ["WhatsApp Video 2026-12-31 at 8.57.20 PM.mp4", "الفيديو التاني"],
+      ];
+
+      const EXCUSES = [
+        "متأكدة؟",
+        "فكري تاني",
+        "الزرار ده بايظ",
+        "خلاص قولي طبعًا",
+      ];
+      const YES_REPLY = "وأنا كمان 🤍";
+      // =======================================================
+
+      const $ = (id) => document.getElementById(id);
+      $("msg").textContent = MESSAGE;
+      $("from").textContent = FROM;
+
+      for (let n = 0; n < 50; n++) {
+        const s = document.createElement("span");
+        s.className = "star";
+        s.style.left = Math.random() * 100 + "%";
+        s.style.top = Math.random() * 100 + "%";
+        document.body.append(s);
+      }
+      function celebrate() {
+        for (let n = 0; n < 40; n++) {
+          const p = document.createElement("span");
+          p.className = "pop";
+          p.textContent = ["🎉", "✨", "🤍", "🎊"][n % 4];
+          p.style.left = Math.random() * 95 + "%";
+          p.style.animationDelay = Math.random() * 2 + "s";
+          document.body.append(p);
+          setTimeout(() => p.remove(), 6000);
+        }
+      }
+
+      const target = new Date(2027, 0, 1, 0, 0, 0);
+      let timer,
+        done = false;
+      function open2027() {
+        if (done) return;
+        done = true;
+        clearInterval(timer);
+        $("s1").hidden = true;
+        $("s2").hidden = false;
+        celebrate();
+      }
+      function tick() {
+        const left = Math.ceil((target - Date.now()) / 1000);
+        if (left <= 0) return open2027();
+        $("clock").textContent = [left / 3600, (left / 60) % 60, left % 60]
+          .map((v) => String(Math.floor(v)).padStart(2, "0"))
+          .join(":");
+      }
+      timer = setInterval(tick, 250);
+      tick();
+
+      // للتجربة: دوس 5 مرات على العنوان
+      let taps = 0;
+      $("title").onclick = () => {
+        if (++taps === 5) open2027();
+      };
+
+      $("box").onclick = () => {
+        $("box").classList.add("open");
+        celebrate();
+        setTimeout(() => {
+          $("rest").hidden = false;
+          $("s3").scrollIntoView({ behavior: "smooth" });
+        }, 700);
+      };
+
+      let top_ = 0;
+      const cards = PHOTOS.map(([src, text]) => {
+        const c = document.createElement("span");
+        c.className = "card";
+        const pic = document.createElement("span");
+        pic.className = "pic";
+        pic.textContent = "📷";
+        const img = new Image();
+        img.onload = () => {
+          pic.textContent = "";
+          pic.style.backgroundImage = `url("${src}")`;
+        };
+        img.src = src;
+        const cap = document.createElement("strong");
+        cap.textContent = text;
+        c.append(pic, cap);
+        $("stack").append(c);
+        return c;
+      });
+      function layout() {
+        cards.forEach((c, i) => {
+          const d = (i - top_ + cards.length) % cards.length;
+          c.style.zIndex = cards.length - d;
+          c.style.transform = `rotate(${d * 4}deg) translateY(${d * 6}px)`;
+        });
+      }
+      $("stack").onclick = () => {
+        top_ = (top_ + 1) % cards.length;
+        layout();
+      };
+      layout();
+
+      VIDEOS.forEach(([src, text]) => {
+        const box = document.createElement("div");
+        box.className = "v-card";
+        const vid = document.createElement("video");
+        vid.src = src;
+        vid.controls = true;
+        vid.playsInline = true;
+        const cap = document.createElement("strong");
+        cap.textContent = text;
+        box.append(vid, cap);
+        $("videos-list").append(box);
+      });
+
+      let k = 0;
+      $("no").onclick = () => {
+        if (k < EXCUSES.length) $("no").textContent = EXCUSES[k++];
+        else $("no").hidden = true;
+      };
+      $("yes").onclick = () => {
+        $("q").textContent = YES_REPLY;
+        $("no").hidden = true;
+        $("yes").hidden = true;
+        celebrate();
+      };
+    </script>
+  </body>
+</html>
